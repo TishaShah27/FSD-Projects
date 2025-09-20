@@ -1,0 +1,53 @@
+.welcome-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #6e8efb, #a777e3);
+  font-family: 'Arial', sans-serif;
+}
+
+.welcome-card {
+  background-color: rgba(255, 255, 255, 0.9);
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  padding: 2rem 3rem;
+  width: 80%;
+  max-width: 500px;
+  text-align: center;
+  animation: fadeIn 1s ease-in;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.welcome-card h1 {
+  color: #333;
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.date-display, .time-display {
+  margin: 1.5rem 0;
+}
+
+.date-display p, .time-display p {
+  font-size: 1rem;
+  color: #777;
+  margin-bottom: 0.5rem;
+}
+
+.date-display h2, .time-display h2 {
+  font-size: 1.5rem;
+  color: #444;
+  font-weight: bold;
+  margin: 0;
+}
+
+.time-display h2 {
+  color: #6e8efb;
+  font-size: 1.8rem;
+}

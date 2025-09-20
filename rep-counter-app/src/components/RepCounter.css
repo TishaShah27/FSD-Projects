@@ -1,0 +1,234 @@
+.rep-counter {
+  max-width: 500px;
+  margin: 0 auto;
+  padding: 2rem;
+  text-align: center;
+  background-color: #121212;
+  border-radius: 16px;
+  box-shadow: 0 4px 30px rgba(0, 255, 170, 0.15);
+  border: 1px solid rgba(0, 255, 170, 0.1);
+}
+
+h1 {
+  color: #00ffaa;
+  margin-bottom: 1.5rem;
+  font-size: 2rem;
+  text-shadow: 0 0 10px rgba(0, 255, 170, 0.5);
+  letter-spacing: 1px;
+}
+
+.exercise-input {
+  margin-bottom: 1.5rem;
+}
+
+.exercise-input input {
+  width: 100%;
+  padding: 12px 15px;
+  font-size: 1.1rem;
+  border: 2px solid #333;
+  border-radius: 8px;
+  text-align: center;
+  color: #fff;
+  background-color: #1a1a1a;
+  transition: all 0.3s ease;
+}
+
+.exercise-input input:focus {
+  outline: none;
+  border-color: #00ffaa;
+  box-shadow: 0 0 15px rgba(0, 255, 170, 0.3);
+}
+
+.count-display {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 2rem 0;
+}
+
+.count-display span {
+  font-size: 6rem;
+  font-weight: bold;
+  color: #ffffff;
+  line-height: 1;
+  text-shadow: 0 0 20px rgba(0, 255, 170, 0.7);
+  position: relative;
+}
+
+.count-display span::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60%;
+  height: 4px;
+  background: linear-gradient(90deg, rgba(0,255,170,0), rgba(0,255,170,1), rgba(0,255,170,0));
+  border-radius: 2px;
+}
+
+.count-display p {
+  font-size: 1.2rem;
+  color: #00ffaa;
+  margin-top: 1rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.controls {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  margin-bottom: 1.5rem;
+}
+
+button {
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  width: 80px;
+  height: 80px;
+  font-size: 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.increment, .decrement {
+  background-color: #1a1a1a;
+  color: white;
+  border: 2px solid #00ffaa;
+  box-shadow: 0 0 15px rgba(0, 255, 170, 0.3);
+}
+
+.increment:hover, .decrement:hover {
+  background-color: #222;
+  transform: scale(1.05);
+  box-shadow: 0 0 20px rgba(0, 255, 170, 0.5);
+}
+
+.increment:active, .decrement:active {
+  transform: scale(0.95);
+}
+
+.increment::before, .decrement::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(0,255,170,0.1) 0%, rgba(0,0,0,0) 70%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.increment:hover::before, .decrement:hover::before {
+  opacity: 1;
+}
+
+.reset {
+  background-color: rgba(255, 255, 255, 0.05);
+  color: #00ffaa;
+  font-size: 1rem;
+  border-radius: 8px;
+  padding: 12px 24px;
+  width: auto;
+  height: auto;
+  margin-top: 1.5rem;
+  border: 1px solid rgba(0, 255, 170, 0.2);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.reset:hover {
+  background-color: rgba(0, 255, 170, 0.1);
+  border-color: rgba(0, 255, 170, 0.4);
+}
+
+/* Responsive styles */
+@media (max-width: 500px) {
+  .rep-counter {
+    width: 90%;
+    padding: 1.5rem;
+    margin-top: -30px;
+  }
+  
+  h1 {
+    font-size: 1.5rem;
+  }
+  
+  .count-display span {
+    font-size: 5rem;
+  }
+  
+  .count-display span::after {
+    width: 50%;
+    height: 3px;
+  }
+  
+  button {
+    width: 65px;
+    height: 65px;
+    font-size: 2rem;
+  }
+  
+  .controls {
+    gap: 1.2rem;
+  }
+}
+
+/* Touch-friendly styles for mobile */
+@media (max-width: 768px) {
+  button {
+    -webkit-tap-highlight-color: transparent;
+  }
+  
+  .increment, .decrement {
+    min-width: 60px;
+    min-height: 60px;
+  }
+}
+
+/* Dark mode for night gym sessions */
+/* Animation keyframes */
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 15px rgba(0, 255, 170, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 25px rgba(0, 255, 170, 0.6);
+  }
+  100% {
+    box-shadow: 0 0 15px rgba(0, 255, 170, 0.3);
+  }
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-20px);
+    opacity: 0;
+  }
+}
+
+/* Add animation to buttons */
+.increment {
+  animation: pulse 2s infinite;
+}
+
+/* Add float animation when count increases */
+.count-up {
+  position: absolute;
+  color: #00ffaa;
+  opacity: 0;
+  font-size: 2rem;
+  animation: floatUp 1s ease-out forwards;
+}

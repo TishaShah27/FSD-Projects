@@ -1,0 +1,13 @@
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+.App {
+  display: flex;
+  min-height: 100vh;
+  justify-content: center;
+  align-items: center;
+  background-color: #e3f2fd;
+  padding: 20px;
+}

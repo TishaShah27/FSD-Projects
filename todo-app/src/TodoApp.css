@@ -1,0 +1,126 @@
+.todo-container {
+  max-width: 500px;
+  margin: 0 auto;
+  padding: 20px;
+  background-color: #1e293b;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  color: white;
+}
+
+h1 {
+  text-align: center;
+  color: #38bdf8;
+  margin-bottom: 20px;
+  font-size: 28px;
+}
+
+.input-container {
+  display: flex;
+  margin-bottom: 20px;
+}
+
+input[type="text"] {
+  flex: 1;
+  padding: 12px 15px;
+  border: none;
+  background-color: #334155;
+  border-radius: 5px 0 0 5px;
+  color: white;
+  font-size: 16px;
+}
+
+input[type="text"]::placeholder {
+  color: #94a3b8;
+}
+
+button {
+  padding: 12px 20px;
+  border: none;
+  background-color: #0ea5e9;
+  color: white;
+  cursor: pointer;
+  font-weight: bold;
+  border-radius: 0 5px 5px 0;
+  transition: background-color 0.2s;
+}
+
+button:hover {
+  background-color: #0284c7;
+}
+
+.task-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 15px;
+  background-color: #334155;
+  border-radius: 5px;
+  margin-bottom: 10px;
+  transition: all 0.2s;
+}
+
+.task-item.completed {
+  background-color: #475569;
+  opacity: 0.7;
+}
+
+.task-item.completed .task-text {
+  text-decoration: line-through;
+  color: #94a3b8;
+}
+
+.task-text {
+  flex: 1;
+  word-break: break-word;
+}
+
+.task-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.complete-btn, .delete-btn {
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  padding: 0;
+  font-size: 18px;
+  transition: transform 0.2s, background-color 0.2s;
+}
+
+.complete-btn {
+  background-color: #50c878;
+}
+
+.complete-btn:hover {
+  background-color: #3ca764;
+  transform: scale(1.1);
+}
+
+.delete-btn {
+  background-color: #ff5252;
+}
+
+.delete-btn:hover {
+  background-color: #e04343;
+  transform: scale(1.1);
+}
+
+.no-tasks {
+  text-align: center;
+  color: #94a3b8;
+  font-style: italic;
+  padding: 20px 0;
+}
+
+/* Add some general styles to the body if needed */
+body {
+  background-color: #0f172a;
+  font-family: 'Arial', sans-serif;
+  margin: 0;
+  padding: 20px;
+}
