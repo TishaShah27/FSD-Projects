@@ -1,0 +1,10 @@
+2024-09-24 09:45:12 [ERROR] Database query timeout: SELECT * FROM users WHERE status = 'active'
+2024-09-24 09:45:15 [ERROR] Connection pool exhausted - max connections: 100
+2024-09-24 09:46:23 [ERROR] API endpoint /api/users/profile returned 500 Internal Server Error
+2024-09-24 09:46:24 [ERROR] Unhandled promise rejection: ReferenceError: userId is not defined
+2024-09-24 09:47:11 [ERROR] File upload failed: Maximum file size exceeded (5MB limit)
+2024-09-24 09:48:33 [ERROR] Authentication token expired for user session: abc123def456
+2024-09-24 09:49:45 [ERROR] Redis cache connection failed: ECONNREFUSED 127.0.0.1:6379
+2024-09-24 09:50:12 [ERROR] Email service down: SMTP connection timeout
+2024-09-24 09:51:28 [ERROR] Invalid JSON payload received at /api/orders
+2024-09-24 09:52:15 [ERROR] Rate limit exceeded for IP: 192.168.1.100

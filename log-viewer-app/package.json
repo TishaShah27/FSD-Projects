@@ -1,0 +1,18 @@
+{
+  "name": "log-viewer-app",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "A company stores error logs in .txt files on the server. You need to create a tool for developers to view these logs via a browser. Write an Express JS app that reads a text file and shows its content on a web page. Include error handling if the file is missing or inaccessible. This helps developers debug without accessing the server files directly.",
+  "dependencies": {
+    "express": "^5.1.0"
+  },
+  "devDependencies": {}
+}

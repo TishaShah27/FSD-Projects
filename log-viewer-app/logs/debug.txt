@@ -1,0 +1,11 @@
+2024-09-24 08:00:01 [DEBUG] Starting application initialization
+2024-09-24 08:00:02 [DEBUG] Loading configuration from config.json
+2024-09-24 08:00:03 [DEBUG] Environment: development
+2024-09-24 08:00:04 [DEBUG] Database host: localhost:5432
+2024-09-24 08:00:05 [DEBUG] Redis host: localhost:6379
+2024-09-24 08:00:10 [DEBUG] Middleware loaded: authentication
+2024-09-24 08:00:11 [DEBUG] Middleware loaded: cors
+2024-09-24 08:00:12 [DEBUG] Middleware loaded: rate-limiting
+2024-09-24 08:00:15 [DEBUG] Routes registered: /api/users, /api/orders, /api/products
+2024-09-24 08:00:20 [DEBUG] WebSocket server initialized on port 8080
+2024-09-24 08:00:25 [DEBUG] Application ready - listening on port 3000
