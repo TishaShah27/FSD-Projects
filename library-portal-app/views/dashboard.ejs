@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .navbar {
+            background: #2e7d32;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+        
+        .nav-links a:hover {
+            background: rgba(255,255,255,0.2);
+        }
+        
+        .logout-btn {
+            background: #f44336;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        
+        .logout-btn:hover {
+            background: #d32f2f;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .welcome-section {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .welcome-section h2 {
+            color: #4CAF50;
+            margin-bottom: 10px;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+        
+        .feature-card {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            border-left: 4px solid #4CAF50;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+        
+        .feature-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+            display: block;
+        }
+        
+        .feature-card h3 {
+            color: #2e7d32;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+        
+        .feature-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        .user-info {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 30px 0;
+            text-align: center;
+        }
+        
+        .user-badge {
+            display: inline-block;
+            background: #2196f3;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .quick-actions {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+        
+        .action-btn {
+            background: #4CAF50;
+            color: white;
+            padding: 12px 24px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        
+        .action-btn:hover {
+            background: #45a049;
+        }
+        
+        .stats-section {
+            background: #f1f8e9;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 30px 0;
+            border-left: 4px solid #8bc34a;
+        }
+        
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .quick-actions {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📚 Library Dashboard</h1>
+            <p>Your personal library management center</p>
+        </div>
+        
+        <nav class="navbar">
+            <div class="nav-links">
+                <a href="/profile">👤 Profile</a>
+                <a href="/dashboard">📚 Dashboard</a>
+            </div>
+            <form method="POST" action="/logout" style="margin: 0;">
+                <button type="submit" class="logout-btn">🚪 Logout</button>
+            </form>
+        </nav>
+        
+        <div class="content">
+            <div class="welcome-section">
+                <h2>Welcome to Your Library Dashboard, <%= user.username %>! 👋</h2>
+                <p>Manage your library experience with our comprehensive session tracking system.</p>
+            </div>
+            
+            <div class="user-info">
+                <div class="user-badge">🎫 Active Session</div>
+                <p>Logged in as: <strong><%= user.email %></strong></p>
+                <p>Session active since: <strong><%= new Date(user.loginTime).toLocaleString() %></strong></p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <span class="feature-icon">📖</span>
+                    <h3>Browse Books</h3>
+                    <p>Explore our vast collection of books, magazines, and digital resources available for checkout.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <span class="feature-icon">📋</span>
+                    <h3>My Reservations</h3>
+                    <p>View and manage your current book reservations, due dates, and renewal options.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <span class="feature-icon">📚</span>
+                    <h3>Reading History</h3>
+                    <p>Track your reading progress and view your complete borrowing history.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <span class="feature-icon">🔍</span>
+                    <h3>Search Catalog</h3>
+                    <p>Search our comprehensive catalog by title, author, genre, or ISBN number.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <span class="feature-icon">💬</span>
+                    <h3>Ask Librarian</h3>
+                    <p>Get help from our professional librarians for research assistance and recommendations.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <span class="feature-icon">📅</span>
+                    <h3>Events & Programs</h3>
+                    <p>Discover upcoming library events, workshops, and educational programs.</p>
+                </div>
+            </div>
+            
+            <div class="stats-section">
+                <h3>📊 Session Information</h3>
+                <p><strong>Session ID:</strong> <%= user.sessionId %></p>
+                <p><strong>Login Time:</strong> <%= new Date(user.loginTime).toLocaleString() %></p>
+                <p><strong>Session Status:</strong> 🟢 Active</p>
+                <p><strong>Access Level:</strong> 👤 Registered User</p>
+            </div>
+            
+            <div class="quick-actions">
+                <a href="/profile" class="action-btn">👤 View Profile</a>
+                <a href="#" class="action-btn" onclick="alert('Feature coming soon!')">📖 Browse Books</a>
+                <a href="#" class="action-btn" onclick="alert('Feature coming soon!')">📋 My Account</a>
+                <a href="#" class="action-btn" onclick="alert('Feature coming soon!')">🔍 Search</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

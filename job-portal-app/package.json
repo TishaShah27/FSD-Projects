@@ -1,0 +1,27 @@
+{
+  "name": "job-portal-app",
+  "version": "1.0.0",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "express",
+    "job-portal",
+    "file-upload",
+    "multer",
+    "resume",
+    "pdf"
+  ],
+  "author": "TishaShah27",
+  "license": "ISC",
+  "description": "Job portal with secure PDF resume upload functionality. Only accepts PDF files up to 2MB.",
+  "dependencies": {
+    "express": "^5.1.0",
+    "multer": "^2.0.2",
+    "path": "^0.12.7"
+  },
+  "devDependencies": {}
+}

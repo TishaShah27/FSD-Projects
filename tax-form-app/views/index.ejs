@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>💰 Tax Income Calculator</h1>
+            <p>Calculate your total income and estimated tax liability</p>
+        </header>
+
+        <main class="main-content">
+            <div class="form-section">
+                <form method="POST" action="/calculate" class="tax-form">
+                    <h2>Enter Your Income Sources</h2>
+                    
+                    <div class="input-group">
+                        <label for="income1">
+                            <span class="label-icon">💼</span>
+                            Income Source 1 (e.g., Salary, Business):
+                        </label>
+                        <div class="input-wrapper">
+                            <span class="currency-symbol">$</span>
+                            <input 
+                                type="text" 
+                                id="income1" 
+                                name="income1" 
+                                value="<%= income1 %>"
+                                placeholder="0.00"
+                                required
+                            >
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="income2">
+                            <span class="label-icon">📈</span>
+                            Income Source 2 (e.g., Investments, Freelance):
+                        </label>
+                        <div class="input-wrapper">
+                            <span class="currency-symbol">$</span>
+                            <input 
+                                type="text" 
+                                id="income2" 
+                                name="income2" 
+                                value="<%= income2 %>"
+                                placeholder="0.00"
+                                required
+                            >
+                        </div>
+                    </div>
+
+                    <div class="button-group">
+                        <button type="submit" class="calculate-btn">
+                            🧮 Calculate Total Income
+                        </button>
+                        <button type="reset" class="clear-btn">
+                            🧽 Clear Form
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Display Results -->
+            <% if (result) { %>
+            <div class="result-section">
+                <h3>📊 Tax Calculation Results</h3>
+                <div class="result-card">
+                    <div class="income-breakdown">
+                        <div class="income-item">
+                            <span class="income-label">Income Source 1:</span>
+                            <span class="income-value"><%= result.source1Formatted %></span>
+                        </div>
+                        <div class="income-item">
+                            <span class="income-label">Income Source 2:</span>
+                            <span class="income-value"><%= result.source2Formatted %></span>
+                        </div>
+                        <div class="income-total">
+                            <span class="total-label">Total Gross Income:</span>
+                            <span class="total-value"><%= result.totalFormatted %></span>
+                        </div>
+                    </div>
+                    
+                    <div class="tax-breakdown">
+                        <div class="tax-item">
+                            <span class="tax-label">Tax Bracket:</span>
+                            <span class="tax-value"><%= result.taxBracket %></span>
+                        </div>
+                        <div class="tax-item">
+                            <span class="tax-label">Tax Owed:</span>
+                            <span class="tax-value tax-owed"><%= result.taxOwedFormatted %></span>
+                        </div>
+                        <div class="tax-item">
+                            <span class="tax-label">Effective Tax Rate:</span>
+                            <span class="tax-value"><%= result.effectiveTaxRate %>%</span>
+                        </div>
+                        <div class="after-tax-total">
+                            <span class="after-tax-label">After-Tax Income:</span>
+                            <span class="after-tax-value"><%= result.afterTaxIncomeFormatted %></span>
+                        </div>
+                    </div>
+                    
+                    <div class="tax-info">
+                        <p><strong>📝 Tax Brackets Used:</strong></p>
+                        <ul>
+                            <li>$0 - $10,000: 0% (No Tax)</li>
+                            <li>$10,001 - $40,000: 10%</li>
+                            <li>$40,001 - $85,000: 22%</li>
+                            <li>$85,001+: 24%</li>
+                        </ul>
+                        <p><em>Note: This is a simplified calculation for demonstration purposes. Consult a tax professional for accurate tax advice.</em></p>
+                    </div>
+                </div>
+            </div>
+            <% } %>
+
+            <!-- Display Errors -->
+            <% if (error) { %>
+            <div class="error-section">
+                <h3>⚠️ Input Error</h3>
+                <div class="error-card">
+                    <p class="error-message"><%= error %></p>
+                    <div class="error-help">
+                        <p><strong>Please ensure:</strong></p>
+                        <ul>
+                            <li>Enter only numbers (e.g., 50000, 25000.50)</li>
+                            <li>Use positive values only</li>
+                            <li>Fill in both income sources</li>
+                            <li>Don't use commas or currency symbols</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <% } %>
+
+            <!-- Information Section -->
+            <div class="info-section">
+                <h3>📋 How to Use This Calculator</h3>
+                <div class="info-grid">
+                    <div class="info-card">
+                        <h4>💼 Income Source 1</h4>
+                        <p>Enter your primary income (salary, wages, business income, etc.)</p>
+                    </div>
+                    <div class="info-card">
+                        <h4>📈 Income Source 2</h4>
+                        <p>Enter your secondary income (investments, freelance, rental, etc.)</p>
+                    </div>
+                    <div class="info-card">
+                        <h4>🧮 Calculation</h4>
+                        <p>We'll add both sources to show your total taxable income</p>
+                    </div>
+                    <div class="info-card">
+                        <h4>📊 Results</h4>
+                        <p>View formatted breakdown and total for tax filing purposes</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2024 Tax Income Calculator | For educational purposes only</p>
+            <p>Always consult with a qualified tax professional for official tax advice</p>
+        </footer>
+    </div>
+</body>
+</html>

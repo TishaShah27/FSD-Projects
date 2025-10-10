@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>📊 Tax Calculation Results</h1>
+            <p>Your total income breakdown</p>
+        </header>
+
+        <main class="main-content">
+            <div class="result-section">
+                <div class="result-card">
+                    <h2>Income Summary</h2>
+                    <div class="income-breakdown">
+                        <div class="income-item">
+                            <span class="income-label">Income Source 1:</span>
+                            <span class="income-value"><%= result.source1Formatted %></span>
+                        </div>
+                        <div class="income-item">
+                            <span class="income-label">Income Source 2:</span>
+                            <span class="income-value"><%= result.source2Formatted %></span>
+                        </div>
+                        <div class="income-total">
+                            <span class="total-label">Total Annual Income:</span>
+                            <span class="total-value"><%= result.totalFormatted %></span>
+                        </div>
+                    </div>
+                    
+                    <div class="actions">
+                        <a href="/" class="btn btn-primary">Calculate Again</a>
+                        <button onclick="window.print()" class="btn btn-secondary">Print Results</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2024 Tax Income Calculator | For educational purposes only</p>
+        </footer>
+    </div>
+</body>
+</html>
